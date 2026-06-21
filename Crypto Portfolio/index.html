@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Crypto Portfolio</h1>
+      <p>Track the value of your cryptocurrency holdings</p>
+    </header>
+
+    <section class="add-asset">
+      <h2>Add Asset</h2>
+      <form id="asset-form">
+        <div class="form-group">
+          <label for="coin-name">Coin Name</label>
+          <input type="text" id="coin-name" placeholder="e.g. Bitcoin" required />
+        </div>
+        <div class="form-group">
+          <label for="coin-price">Price per Coin ($)</label>
+          <input type="number" id="coin-price" placeholder="e.g. 45000" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="coin-amount">Amount Owned</label>
+          <input type="number" id="coin-amount" placeholder="e.g. 0.5" step="0.00000001" min="0" required />
+        </div>
+        <button type="submit">Add Asset</button>
+      </form>
+    </section>
+
+    <section class="dashboard">
+      <h2>Portfolio Holdings</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Coin</th>
+              <th>Price</th>
+              <th>Amount</th>
+              <th>Total Value</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="holdings-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state">No assets yet. Add your first coin above.</div>
+    </section>
+
+    <section class="grand-total">
+      <h2>Grand Total</h2>
+      <div class="total-value" id="grand-total">$0.00</div>
+    </section>
+
+    <section class="chart-section">
+      <h2>Portfolio Distribution</h2>
+      <div class="chart-wrapper">
+        <canvas id="portfolio-chart"></canvas>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
